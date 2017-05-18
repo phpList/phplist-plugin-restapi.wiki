@@ -1,3 +1,17 @@
+This is the blueprint for creating a new REST API (AKA the REST API V2) and the first steps to get phpList 4 up to speed.
+
+# Approach
+
+Get the phpList REST API V2 running as quickly as possible while not painting the project in a corner. Refactor/rewrite the parts of the phpList 4 core that are needed for the REST API.
+
+# Goals
+* The project should follow best practices for open-source projects to facilitate contributing.
+* The code should use established standards and use existing libraries as much as possible (and where it makes sense) to avoid reinventing the wheel and the not-invented-here/special-snowflake syndrome.
+* The code should be checked via automatic tools as much as possible to ensure high code quality and to reduce the time needed to manual code reviews.
+* Updating the installation of phpList 4 should be a one- or two-liner (including the changes to the database).
+* An update should be possible with near-zero downtime.
+* The REST API V2 and phpList 4 will be mostly new code. Some time in the future, it should fully replace phpList 3 and the REST API plugin v1.
+
 # Repositories and composer packages
 
 Short-term, the legacy phpList 3 should still handle the web interface, while the new code should cover the REST API and not call any of the phpList 3 code.
@@ -6,13 +20,13 @@ In general, Composer will be used to manage plugins and dependencies.
 
 phpList 4 can be installed next to phpList 3, and both are intended to happily share the same DB.
 
-# phplist/base-distribution
+## phplist/base-distribution
 
 This package will be the basis of a new site. It will pull in the `phplist/phpList` package (the core) and by default also the `phplist/rest-api` package (the new REST API package) and (in the future) the `phplist/web-frontend` packages. Both dependencies are optional.
 
 This package is intended to be cloned and then modified. It is not intended to be updated via Composer after the initial install (although updating the dependencies via `composer update` is fine).
 
-# phplist/phpList
+## phplist/phpList
 
 This is the phpList 4 core. It will have the following responsibilities:
 * provide access to the DB via Doctrine models and repositories
@@ -22,17 +36,19 @@ This is the phpList 4 core. It will have the following responsibilities:
 * a script for tasks to be called from the command line (or a cron job)
 * tasks to create and update the DB schema
 
+The existing code in this repository will be replaced by new code bit by bit.
+
 This package should not be modified locally. It should be updated via Composer.
 
-# phplist/rest-api
+## phplist/rest-api
 
 This will be the new REST API. It will use functionality from `phplist/phpList`. It will not contain and SQL queries, but use functionality from the new core for DB access.
 
 This package is optional, i.e. it will be possible to run phpList 4 without the REST API.
 
-# phplist/web-frontend
+## phplist/web-frontend (not part of the initial work)
 
-This package can be created later. It will contain the web frontend for phpList 4 It will not contain and SQL queries, but use functionality from the new core for DB access.
+This package can be created later. It will contain the web frontend for phpList 4. It will not contain and SQL queries, but use functionality from the new core for DB access.
 
 This package is optional, i.e. it will be possible to run phpList 4 without a web frontend.
 
