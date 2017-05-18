@@ -14,6 +14,13 @@ Get the phpList REST API V2 running as quickly as possible while not painting th
 * An update should be possible with near-zero downtime.
 * The REST API V2 and phpList 4 will be mostly new code. Some time in the future, it should fully replace phpList 3 and the REST API plugin v1.
 * It should be possible to automatically deploy the initial installation and any updates to an installation using an established deployment solution like TYPO3 Surf (PHP) or Capistrano (Ruby), making updates to multiple (even hundreds of) installations extremely efficient.
+* It should also be possible to create and update an installation via SFTP and the web frontend (i.e., without having shell access to the server and without and existing installation of Composer).
+
+
+# PHP language level and license
+
+* PHP ~7.x (currently 7.0 and 7.1)
+* AGPL
 
 
 # Repositories and composer packages
