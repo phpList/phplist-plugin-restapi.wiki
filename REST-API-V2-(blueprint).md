@@ -1,8 +1,10 @@
 This is the blueprint for creating a new REST API (AKA the REST API V2) and the first steps to get phpList 4 up to speed.
 
+
 # Approach
 
 Get the phpList REST API V2 running as quickly as possible while not painting the project in a corner. Refactor/rewrite the parts of the phpList 4 core that are needed for the REST API.
+
 
 # Goals
 * The project should follow best practices for open-source projects to facilitate contributing.
@@ -11,6 +13,8 @@ Get the phpList REST API V2 running as quickly as possible while not painting th
 * Updating the installation of phpList 4 should be a one- or two-liner (including the changes to the database).
 * An update should be possible with near-zero downtime.
 * The REST API V2 and phpList 4 will be mostly new code. Some time in the future, it should fully replace phpList 3 and the REST API plugin v1.
+* It should be possible to automatically deploy the initial installation and any updates to an installation using an established deployment solution like TYPO3 Surf (PHP) or Capistrano (Ruby), making updates to multiple (even hundreds of) installations extremely efficient.
+
 
 # Repositories and composer packages
 
@@ -25,6 +29,8 @@ phpList 4 can be installed next to phpList 3, and both are intended to happily s
 This package will be the basis of a new site. It will pull in the `phplist/phpList` package (the core) and by default also the `phplist/rest-api` package (the new REST API package) and (in the future) the `phplist/web-frontend` packages. Both dependencies are optional.
 
 This package is intended to be cloned and then modified. It is not intended to be updated via Composer after the initial install (although updating the dependencies via `composer update` is fine).
+
+This (i.e., the downloaded packacge) is also the place where configuration files will be stored (or symlinked to).
 
 ## phplist/phpList
 
@@ -52,10 +58,12 @@ This package can be created later. It will contain the web frontend for phpList 
 
 This package is optional, i.e. it will be possible to run phpList 4 without a web frontend.
 
+
 # Repository standards
+
 All related repositories will
 * be available as Composer packages on Packagist (including a badge)
 * will have a Travis CI task  (including a badge)
-* have the code checked with the PHP linter, PHPCS, PHPMD and unit tests (if applicable)
+* have the code checked with the PHP linter, PHPCS, PHPMD, https://github.com/phpstan/phpstan and unit tests (if applicable)
 
 For the existing repository `phpList` (phpList 4), the CI checks will only cover the new code, not the existing code.
