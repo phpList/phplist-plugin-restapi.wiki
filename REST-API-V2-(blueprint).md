@@ -15,6 +15,7 @@ Get the phpList REST API V2 running as quickly as possible while not painting th
 * The REST API V2 and phpList 4 will be mostly new code. Some time in the future, it should fully replace phpList 3 and the REST API plugin v1.
 * It should be possible to automatically deploy the initial installation and any updates to an installation using an established deployment solution like TYPO3 Surf (PHP) or Capistrano (Ruby), making updates to multiple (even hundreds of) installations extremely efficient.
 * It should also be possible to create and update an installation via SFTP and the web frontend (i.e., without having shell access to the server and without and existing installation of Composer).
+* Have a proper separation of concerns with domain models, repositories, services, controllers etc.
 
 
 # PHP language level and license
@@ -64,6 +65,12 @@ This package is optional, i.e. it will be possible to run phpList 4 without the 
 This package can be created later. It will contain the web frontend for phpList 4. It will not contain and SQL queries, but use functionality from the new core for DB access.
 
 This package is optional, i.e. it will be possible to run phpList 4 without a web frontend.
+
+## phplist/composer-install (maybe)
+
+This will be a non-phpList-specific tool that downloads and installs Composer and then creates a site using a Composer package (in this case from `phplist/base-distribution`), asks for the database credentials etc. It can be installed via SFTP and then be accessed via a web frontend.
+
+Maybe we won't need this and can continue shipping the new phpList as a ZIP package (also including the dependencies) for those users who only have SFTP, but no shell access.
 
 
 # Repository standards
