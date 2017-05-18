@@ -42,7 +42,7 @@ This (i.e., the downloaded packacge) is also the place where configuration files
 ## phplist/phpList
 
 This is the phpList 4 core. It will have the following responsibilities:
-* provide access to the DB via Doctrine models and repositories
+* provide access to the DB via Doctrine models and repositories (and raw SQL for performance-critical parts that do not need the models)
 * routing (which the web frontend and REST API will use)
 * authentication (which the web frontend and REST API will use)
 * logging
