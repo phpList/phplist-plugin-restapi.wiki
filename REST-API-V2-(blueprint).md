@@ -8,7 +8,7 @@ Get the phpList REST API V2 running as quickly as possible while not painting th
 
 # Goals
 * The project should follow best practices for open-source projects to facilitate contributing.
-* The code should use established standards and use existing libraries as much as possible (and where it makes sense) to avoid reinventing the wheel and the not-invented-here/special-snowflake syndrome.
+* The code should use established standards and use existing libraries as much as possible (and where it makes sense) to avoid reinventing the wheel and the not-invented-here syndrome.
 * The code should be checked via automatic tools as much as possible to ensure high code quality and to reduce the time needed to manual code reviews.
 * Updating the installation of phpList 4 should be a one- or two-liner (including the changes to the database).
 * An update should be possible with near-zero downtime.
