@@ -56,13 +56,13 @@ This package should not be modified locally. It should be updated via Composer.
 
 ## phplist/rest-api
 
-This will be the new REST API. It will use functionality from `phplist/phpList`. It will not contain and SQL queries, but use functionality from the new core for DB access.
+This will be the new REST API. It will use functionality from `phplist/phpList`. It will not contain any SQL queries, but use functionality from the new core for DB access.
 
 This package is optional, i.e. it will be possible to run phpList 4 without the REST API.
 
 ## phplist/web-frontend (not part of the initial work)
 
-This package can be created later. It will contain the web frontend for phpList 4. It will not contain and SQL queries, but use functionality from the new core for DB access.
+This package can be created later. It will contain the web frontend for phpList 4. It will not contain any SQL queries, but use functionality from the new core for DB access.
 
 This package is optional, i.e. it will be possible to run phpList 4 without a web frontend.
 
