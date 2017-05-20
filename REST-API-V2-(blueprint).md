@@ -10,7 +10,7 @@ Get the phpList REST API V2 running as quickly as possible while not painting th
 * The project should follow best practices for open-source projects to facilitate contributing.
 * The code should use established standards and use existing libraries as much as possible (and where it makes sense) to avoid reinventing the wheel and the not-invented-here syndrome.
 * The code should be checked via automatic tools as much as possible to ensure high code quality and to reduce the time needed to manual code reviews.
-* Updating the installation of phpList 4 should be a one- or two-liner (including the changes to the database).
+* Updating the installation of phpList 4 should require only one or two terminal commands maximum (including the changes to the database).
 * An update should be possible with near-zero downtime.
 * The REST API V2 and phpList 4 will be mostly new code. Some time in the future, it should fully replace phpList 3 and the REST API plugin v1.
 * It should be possible to automatically deploy the initial installation and any updates to an installation using an established deployment solution like TYPO3 Surf (PHP) or Capistrano (Ruby), making updates to multiple (even hundreds of) installations extremely efficient.
