@@ -21,20 +21,20 @@ Get the phpList REST API V2 running as quickly as possible while not painting th
 # PHP language level and license
 
 * PHP ~7.x (currently 7.0 and 7.1)
-* AGPL
+* AGPL (except for the base distribution, which is intended to be modified for each individual installation, and which will contain practically no code, which will be GPL)
 
 
 # Repositories and composer packages
 
 Short-term, the legacy phpList 3 should still handle the web interface, while the new code should cover the REST API and not call any of the phpList 3 code.
 
-In general, Composer will be used to manage plugins and dependencies.
+In general, Composer will be used to manage all dependencies, including other phpList modules. (Note: "plugins" for phpList 4 will also be called "modules".)
 
 phpList 4 can be installed next to phpList 3, and both are intended to happily share the same DB.
 
 ## phplist/base-distribution
 
-This package will be the basis of a new site. It will pull in the `phplist/phpList` package (the core) and by default also the `phplist/rest-api` package (the new REST API package) and (in the future) the `phplist/web-frontend` packages. Both dependencies are optional.
+This Compose package will be the basis of a new site. It will pull in the `phplist/phpList` module (the core) and by default also the `phplist/rest-api` module (the new REST API package) and (in the future) the `phplist/web-frontend` module (all via Composer). Both dependencies are optional.
 
 This package is intended to be cloned and then modified. It is not intended to be updated via Composer after the initial install (although updating the dependencies via `composer update` is fine).
 
@@ -42,7 +42,7 @@ This (i.e., the downloaded package) is also the place where configuration files 
 
 ## phplist/phpList
 
-This is the phpList 4 core. It will have the following responsibilities:
+This module is the phpList 4 core. It will have the following responsibilities:
 * provide access to the DB via Doctrine models and repositories (and raw SQL for performance-critical parts that do not need the models)
 * routing (which the web frontend and REST API will use)
 * authentication (which the web frontend and REST API will use)
@@ -52,19 +52,19 @@ This is the phpList 4 core. It will have the following responsibilities:
 
 The existing code in this repository will be replaced by new code bit by bit.
 
-This package should not be modified locally. It should be updated via Composer.
+This module should not be modified locally. It should be updated via Composer.
 
 ## phplist/rest-api
 
-This will be the new REST API. It will use functionality from `phplist/phpList`. It will not contain any SQL queries, but use functionality from the new core for DB access.
+This module will be the new REST API. It will use functionality from `phplist/phpList`. It will not contain any SQL queries, but use functionality from the new core for DB access.
 
-This package is optional, i.e. it will be possible to run phpList 4 without the REST API.
+This module is optional, i.e. it will be possible to run phpList 4 without the REST API.
 
-## phplist/web-frontend (not part of the initial work)
+## phplist/web-frontend (later)
 
-This package can be created later. It will contain the web frontend for phpList 4. It will not contain any SQL queries, but use functionality from the new core for DB access.
+This module can be created later. It will contain the web frontend for phpList 4. It will not contain any SQL queries, but use functionality from the new core for DB access.
 
-This package is optional, i.e. it will be possible to run phpList 4 without a web frontend.
+This module is optional, i.e. it will be possible to run phpList 4 without a web frontend.
 
 ## phplist/composer-install (later)
 
