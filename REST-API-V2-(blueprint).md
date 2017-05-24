@@ -66,7 +66,7 @@ This package can be created later. It will contain the web frontend for phpList 
 
 This package is optional, i.e. it will be possible to run phpList 4 without a web frontend.
 
-## phplist/composer-install (maybe)
+## phplist/composer-install (later)
 
 This will be a non-phpList-specific tool that downloads and installs Composer and then creates a site using a Composer package (in this case from `phplist/base-distribution`), asks for the database credentials etc. It can be installed via SFTP and then be accessed via a web frontend.
 
