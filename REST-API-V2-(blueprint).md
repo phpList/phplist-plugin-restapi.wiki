@@ -38,7 +38,7 @@ This package will be the basis of a new site. It will pull in the `phplist/phpLi
 
 This package is intended to be cloned and then modified. It is not intended to be updated via Composer after the initial install (although updating the dependencies via `composer update` is fine).
 
-This (i.e., the downloaded packacge) is also the place where configuration files will be stored (or symlinked to).
+This (i.e., the downloaded package) is also the place where configuration files will be stored (or symlinked to).
 
 ## phplist/phpList
 
